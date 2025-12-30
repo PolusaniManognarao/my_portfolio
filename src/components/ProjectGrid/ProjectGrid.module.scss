@@ -1,0 +1,248 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.projectGrid {
+    padding: $spacing-24 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.2) 100%);
+
+    @include mobile {
+        padding: $spacing-16 0;
+    }
+
+    .container {
+        max-width: $container-max-width;
+        margin: 0 auto;
+        padding: 0 $spacing-6;
+
+        @include mobile {
+            padding: 0 $spacing-4;
+        }
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: $spacing-12;
+
+        @include mobile {
+            margin-bottom: $spacing-8;
+        }
+
+        .title {
+            font-size: $font-size-5xl;
+            font-weight: $font-weight-bold;
+            margin-bottom: $spacing-4;
+
+            @include mobile {
+                font-size: $font-size-3xl;
+            }
+
+            .gradient {
+                @include gradient-text();
+            }
+        }
+
+        .description {
+            font-size: $font-size-lg;
+            color: $color-text-secondary;
+            max-width: 600px;
+            margin: 0 auto;
+
+            @include mobile {
+                font-size: $font-size-base;
+            }
+        }
+    }
+
+    .filterBar {
+        display: flex;
+        justify-content: center;
+        gap: $spacing-3;
+        margin-bottom: $spacing-12;
+        flex-wrap: wrap;
+
+        @include mobile {
+            gap: $spacing-2;
+            margin-bottom: $spacing-8;
+        }
+    }
+
+    .filterButton {
+        padding: $spacing-3 $spacing-6;
+        font-family: $font-display;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        color: $color-text-secondary;
+        background: rgba(30, 30, 50, 0.4);
+        border: 1px solid $color-border;
+        border-radius: $radius-lg;
+        cursor: pointer;
+        transition: all $transition-base $ease-out-expo;
+
+        @include mobile {
+            padding: $spacing-2 $spacing-4;
+            font-size: $font-size-xs;
+        }
+
+        &:hover {
+            color: $color-text-primary;
+            background: rgba(30, 30, 50, 0.6);
+            border-color: $color-border-hover;
+        }
+
+        &.active {
+            color: white;
+            background: $gradient-primary;
+            border-color: transparent;
+            box-shadow: $shadow-glow;
+        }
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: $spacing-8;
+
+        @include mobile {
+            grid-template-columns: 1fr;
+            gap: $spacing-6;
+        }
+    }
+
+    .projectCard {
+        @include glass(12px, 0.3);
+        border-radius: $radius-2xl;
+        overflow: hidden;
+        text-decoration: none;
+        transition: all $transition-slow $ease-out-expo;
+        animation: fadeInUp 0.6s $ease-out-expo backwards;
+
+        &:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+
+            .imageWrapper {
+                .projectImage {
+                    transform: scale(1.1);
+                }
+
+                .imageOverlay {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    .imageWrapper {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: $color-bg-darker;
+
+        .projectImage {
+            object-fit: cover;
+            transition: transform $transition-slower $ease-out-expo;
+        }
+
+        .imageOverlay {
+            position: absolute;
+            inset: 0;
+            @include flex-center();
+            background: rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            transition: opacity $transition-base;
+
+            .viewProject {
+                @include flex-center();
+                gap: $spacing-2;
+                padding: $spacing-3 $spacing-6;
+                background: $gradient-primary;
+                color: white;
+                font-family: $font-display;
+                font-size: $font-size-sm;
+                font-weight: $font-weight-bold;
+                border-radius: $radius-lg;
+                box-shadow: $shadow-glow;
+
+                svg {
+                    transition: transform $transition-base;
+                }
+            }
+
+            &:hover .viewProject svg {
+                transform: translateX(4px);
+            }
+        }
+    }
+
+    .cardContent {
+        padding: $spacing-6;
+
+        @include mobile {
+            padding: $spacing-4;
+        }
+    }
+
+    .cardHeader {
+        @include flex-between();
+        margin-bottom: $spacing-3;
+    }
+
+    .category {
+        display: inline-block;
+        padding: $spacing-1 $spacing-3;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semibold;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: $color-primary;
+        background: rgba(99, 102, 241, 0.1);
+        border-radius: $radius-sm;
+    }
+
+    .projectTitle {
+        font-size: $font-size-2xl;
+        font-weight: $font-weight-bold;
+        color: $color-text-primary;
+        margin-bottom: $spacing-3;
+        @include line-clamp(2);
+
+        @include mobile {
+            font-size: $font-size-xl;
+        }
+    }
+
+    .projectDescription {
+        font-size: $font-size-sm;
+        line-height: $line-height-relaxed;
+        color: $color-text-secondary;
+        margin-bottom: $spacing-4;
+        @include line-clamp(3);
+    }
+
+    .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacing-2;
+    }
+
+    .tool {
+        padding: $spacing-1 $spacing-2;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-medium;
+        color: $color-text-muted;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid $color-border;
+        border-radius: $radius-sm;
+    }
+
+    .emptyState {
+        text-align: center;
+        padding: $spacing-20 $spacing-6;
+
+        p {
+            font-size: $font-size-lg;
+            color: $color-text-muted;
+        }
+    }
+}

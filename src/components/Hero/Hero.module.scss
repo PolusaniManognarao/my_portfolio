@@ -1,0 +1,355 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    @include flex-center();
+    overflow: hidden;
+    padding-top: 80px;
+
+    @include until-desktop {
+        min-height: 90vh;
+    }
+
+    .heroBackground {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+
+        .heroImage {
+            object-fit: cover;
+            opacity: 0.6;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(to bottom,
+                    rgba(15, 15, 30, 0.4) 0%,
+                    rgba(15, 15, 30, 0.8) 50%,
+                    rgba(15, 15, 30, 0.95) 100%);
+        }
+    }
+
+    .container {
+        position: relative;
+        z-index: 10;
+        max-width: $container-max-width;
+        margin: 0 auto;
+        padding: 0 $spacing-6;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: $spacing-12;
+        align-items: center;
+
+        @include until-desktop {
+            grid-template-columns: 1fr;
+            gap: $spacing-8;
+            padding: 0 $spacing-4;
+        }
+    }
+
+    .content {
+        @include flex-column();
+        gap: $spacing-8;
+        max-width: 800px;
+
+        @include until-desktop {
+            gap: $spacing-6;
+        }
+    }
+
+    .badge {
+        @include flex-center();
+        gap: $spacing-2;
+        align-self: flex-start;
+        padding: $spacing-2 $spacing-4;
+        @include glass(12px, 0.2);
+        border-radius: $radius-full;
+        animation: fadeInUp 0.8s $ease-out-expo 0.2s backwards;
+
+        .pulse {
+            position: relative;
+            width: 10px;
+            height: 10px;
+            background: $color-primary;
+            border-radius: 50%;
+
+            &::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: $color-primary;
+                border-radius: 50%;
+                animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+        }
+
+        .badgeText {
+            font-family: $font-display;
+            font-size: $font-size-xs;
+            font-weight: $font-weight-bold;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: $color-text-secondary;
+        }
+    }
+
+    .headline {
+        @include flex-column();
+        gap: $spacing-2;
+        font-size: $font-size-8xl;
+        font-weight: $font-weight-bold;
+        line-height: 0.9;
+        letter-spacing: -0.02em;
+
+        @include until-desktop {
+            font-size: $font-size-6xl;
+        }
+
+        @include mobile {
+            font-size: $font-size-5xl;
+        }
+
+        span {
+            display: block;
+            animation: fadeInUp 0.8s $ease-out-expo backwards;
+        }
+
+        .lineOne {
+            animation-delay: 0.3s;
+            background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .lineTwo {
+            animation-delay: 0.4s;
+        }
+
+        .lineThree {
+            animation-delay: 0.5s;
+            @include gradient-text();
+            filter: drop-shadow(0 0 40px rgba(99, 102, 241, 0.4));
+        }
+    }
+
+    .subtitle {
+        max-width: 600px;
+        font-family: $font-body;
+        font-size: $font-size-xl;
+        font-weight: $font-weight-normal;
+        line-height: $line-height-relaxed;
+        color: $color-text-secondary;
+        animation: fadeInUp 0.8s $ease-out-expo 0.6s backwards;
+
+        @include mobile {
+            font-size: $font-size-lg;
+        }
+    }
+
+    .ctaGroup {
+        display: flex;
+        gap: $spacing-4;
+        flex-wrap: wrap;
+        animation: fadeInUp 0.8s $ease-out-expo 0.7s backwards;
+
+        @include mobile {
+            flex-direction: column;
+        }
+    }
+
+    .primaryCta,
+    .secondaryCta {
+        @include flex-center();
+        gap: $spacing-2;
+        padding: $spacing-4 $spacing-8;
+        font-family: $font-display;
+        font-size: $font-size-base;
+        font-weight: $font-weight-bold;
+        border-radius: $radius-xl;
+        cursor: pointer;
+        transition: all $transition-base $ease-out-expo;
+
+        @include mobile {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    .primaryCta {
+        background: $gradient-primary;
+        color: white;
+        border: none;
+        box-shadow: $shadow-glow;
+
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: $shadow-glow-lg;
+        }
+
+        svg {
+            transition: transform $transition-base;
+        }
+
+        &:hover svg {
+            transform: translateX(4px);
+        }
+    }
+
+    .secondaryCta {
+        @include glass();
+        color: $color-text-primary;
+        border: 1px solid $color-border;
+
+        &:hover {
+            background: rgba(30, 30, 50, 0.8);
+            border-color: $color-border-hover;
+            transform: translateY(-2px);
+        }
+    }
+
+    .statsCard {
+        @include glass(16px, 0.4);
+        padding: $spacing-6;
+        border-radius: $radius-2xl;
+        transform: rotate(3deg);
+        animation: fadeInRight 1s $ease-out-expo 0.8s backwards;
+        max-width: 320px;
+
+        @include until-desktop {
+            display: none;
+        }
+
+        .statsHeader {
+            display: flex;
+            align-items: center;
+            gap: $spacing-4;
+            margin-bottom: $spacing-4;
+
+            .iconWrapper {
+                width: 48px;
+                height: 48px;
+                border-radius: $radius-lg;
+                background: rgba(99, 102, 241, 0.2);
+                @include flex-center();
+
+                svg {
+                    color: $color-primary;
+                }
+            }
+
+            h3 {
+                font-size: $font-size-lg;
+                font-weight: $font-weight-bold;
+                color: $color-text-primary;
+                margin: 0;
+            }
+
+            p {
+                font-size: $font-size-xs;
+                color: $color-text-muted;
+                margin: 0;
+            }
+        }
+
+        .progressBar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: $radius-full;
+            overflow: hidden;
+
+            .progressFill {
+                height: 100%;
+                width: 75%;
+                background: $gradient-primary;
+                animation: progressPulse 2s ease-in-out infinite;
+                border-radius: $radius-full;
+            }
+        }
+    }
+
+    .scrollIndicator {
+        position: absolute;
+        bottom: $spacing-8;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        color: $color-text-muted;
+        animation: bounce 2s infinite;
+        cursor: pointer;
+        transition: color $transition-base;
+
+        &:hover {
+            color: $color-primary;
+        }
+    }
+}
+
+// Keyframe Animations
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-30px) rotate(3deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) rotate(3deg);
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+}
+
+@keyframes progressPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0;
+        transform: scale(2);
+    }
+}

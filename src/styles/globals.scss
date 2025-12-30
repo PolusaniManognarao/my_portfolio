@@ -1,0 +1,332 @@
+@import './variables';
+@import './mixins';
+
+// ============================================
+// CSS Reset & Base Styles
+// ============================================
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+
+    @include mobile {
+        font-size: 14px;
+    }
+}
+
+body {
+    font-family: $font-body;
+    font-size: $font-size-base;
+    line-height: $line-height-normal;
+    color: $color-text-primary;
+    background-color: $color-bg-dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+
+    @include custom-scrollbar();
+}
+
+// ============================================
+// Typography
+// ============================================
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: $font-display;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    color: $color-text-primary;
+}
+
+h1 {
+    font-size: $font-size-6xl;
+
+    @include until-desktop {
+        font-size: $font-size-5xl;
+    }
+
+    @include mobile {
+        font-size: $font-size-4xl;
+    }
+}
+
+h2 {
+    font-size: $font-size-4xl;
+
+    @include until-desktop {
+        font-size: $font-size-3xl;
+    }
+
+    @include mobile {
+        font-size: $font-size-2xl;
+    }
+}
+
+h3 {
+    font-size: $font-size-2xl;
+
+    @include mobile {
+        font-size: $font-size-xl;
+    }
+}
+
+p {
+    margin-bottom: $spacing-4;
+    color: $color-text-secondary;
+}
+
+a {
+    color: $color-primary;
+    text-decoration: none;
+    transition: color $transition-base;
+
+    &:hover {
+        color: $color-primary-light;
+    }
+}
+
+// ============================================
+// Selection
+// ============================================
+
+::selection {
+    background: $color-primary;
+    color: white;
+}
+
+::-moz-selection {
+    background: $color-primary;
+    color: white;
+}
+
+// ============================================
+// Container
+// ============================================
+
+.container {
+    width: 100%;
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 $container-padding;
+
+    @include mobile {
+        padding: 0 $spacing-4;
+    }
+}
+
+// ============================================
+// Utility Classes
+// ============================================
+
+.text-gradient {
+    @include gradient-text();
+}
+
+.glass {
+    @include glass();
+}
+
+.grid-bg {
+    @include grid-background();
+}
+
+// Text Alignment
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+// Text Colors
+.text-primary {
+    color: $color-text-primary;
+}
+
+.text-secondary {
+    color: $color-text-secondary;
+}
+
+.text-muted {
+    color: $color-text-muted;
+}
+
+// Display
+.flex {
+    display: flex;
+}
+
+.flex-center {
+    @include flex-center();
+}
+
+.flex-between {
+    @include flex-between();
+}
+
+.flex-column {
+    @include flex-column();
+}
+
+.grid {
+    display: grid;
+}
+
+// Spacing
+.mt-0 {
+    margin-top: 0;
+}
+
+.mt-4 {
+    margin-top: $spacing-4;
+}
+
+.mt-8 {
+    margin-top: $spacing-8;
+}
+
+.mt-12 {
+    margin-top: $spacing-12;
+}
+
+.mt-16 {
+    margin-top: $spacing-16;
+}
+
+.mb-0 {
+    margin-bottom: 0;
+}
+
+.mb-4 {
+    margin-bottom: $spacing-4;
+}
+
+.mb-8 {
+    margin-bottom: $spacing-8;
+}
+
+.mb-12 {
+    margin-bottom: $spacing-12;
+}
+
+.mb-16 {
+    margin-bottom: $spacing-16;
+}
+
+.py-8 {
+    padding-top: $spacing-8;
+    padding-bottom: $spacing-8;
+}
+
+.py-12 {
+    padding-top: $spacing-12;
+    padding-bottom: $spacing-12;
+}
+
+.py-16 {
+    padding-top: $spacing-16;
+    padding-bottom: $spacing-16;
+}
+
+.py-24 {
+    padding-top: $spacing-24;
+    padding-bottom: $spacing-24;
+}
+
+// ============================================
+// Animated Background
+// ============================================
+
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.3;
+    background: $gradient-mesh;
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+// ============================================
+// Button Base Styles
+// ============================================
+
+button {
+    font-family: $font-display;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    background: none;
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+}
+
+// ============================================
+// Image Optimization
+// ============================================
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+// ============================================
+// Focus Styles
+// ============================================
+
+*:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+}
+
+// ============================================
+// Loading States
+// ============================================
+
+.loading {
+    @include shimmer();
+}
+
+.skeleton {
+    background: $color-bg-card;
+    border-radius: $radius-lg;
+    @include shimmer();
+    min-height: 200px;
+}

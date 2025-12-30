@@ -1,0 +1,218 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: $z-sticky;
+    padding: $spacing-4 0;
+    transition: all $transition-base $ease-out-expo;
+
+    &.scrolled {
+        @include glass(16px, 0.8);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .container {
+        max-width: $container-max-width;
+        margin: 0 auto;
+        padding: 0 $spacing-6;
+        @include flex-between();
+
+        @include mobile {
+            padding: 0 $spacing-4;
+        }
+    }
+
+    .logo {
+        @include flex-center();
+        gap: $spacing-2;
+        font-family: $font-display;
+        font-size: $font-size-xl;
+        font-weight: $font-weight-bold;
+        color: $color-text-primary;
+        text-decoration: none;
+        transition: transform $transition-base;
+
+        &:hover {
+            transform: scale(1.05);
+        }
+
+        .logoText {
+            color: $color-text-primary;
+        }
+
+        .logoAccent {
+            @include gradient-text();
+        }
+    }
+
+    .navLinks {
+        display: flex;
+        align-items: center;
+        gap: $spacing-8;
+
+        @include until-desktop {
+            display: none;
+        }
+    }
+
+    .navLink {
+        position: relative;
+        font-family: $font-display;
+        font-size: $font-size-base;
+        font-weight: $font-weight-medium;
+        color: $color-text-secondary;
+        text-decoration: none;
+        padding: $spacing-2 0;
+        transition: color $transition-base;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: $gradient-primary;
+            transition: width $transition-base $ease-out-expo;
+        }
+
+        &:hover,
+        &.active {
+            color: $color-text-primary;
+
+            &::after {
+                width: 100%;
+            }
+        }
+    }
+
+    .ctaButton {
+        @include flex-center();
+        gap: $spacing-2;
+        padding: $spacing-3 $spacing-6;
+        background: $gradient-primary;
+        color: white;
+        font-family: $font-display;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-semibold;
+        text-decoration: none;
+        border-radius: $radius-lg;
+        transition: all $transition-base $ease-out-expo;
+        box-shadow: $shadow-glow;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: $shadow-glow-lg;
+        }
+
+        @include until-desktop {
+            display: none;
+        }
+
+        svg {
+            transition: transform $transition-base;
+        }
+
+        &:hover svg {
+            transform: translateX(4px);
+        }
+    }
+
+    // Mobile Menu Button
+    .mobileMenuButton {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        padding: $spacing-2;
+        background: none;
+        border: none;
+        cursor: pointer;
+
+        @include until-desktop {
+            display: flex;
+        }
+
+        span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: $color-text-primary;
+            transition: all $transition-base;
+            border-radius: $radius-full;
+
+            &.menuIconOpen {
+                &:nth-child(1) {
+                    transform: rotate(45deg) translateY(8px);
+                }
+
+                &:nth-child(2) {
+                    opacity: 0;
+                }
+
+                &:nth-child(3) {
+                    transform: rotate(-45deg) translateY(-8px);
+                }
+            }
+        }
+    }
+
+    // Mobile Menu
+    .mobileMenu {
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        height: 0;
+        overflow: hidden;
+        @include glass(20px, 0.95);
+        transition: height $transition-slow $ease-out-expo;
+
+        &.open {
+            height: calc(100vh - 72px);
+        }
+
+        display: flex;
+        flex-direction: column;
+        padding: $spacing-8 $spacing-6;
+        gap: $spacing-6;
+
+        @include from-desktop {
+            display: none;
+        }
+    }
+
+    .mobileNavLink {
+        font-family: $font-display;
+        font-size: $font-size-2xl;
+        font-weight: $font-weight-bold;
+        color: $color-text-secondary;
+        text-decoration: none;
+        transition: all $transition-base;
+        padding: $spacing-4 0;
+        border-bottom: 1px solid $color-border;
+
+        &.active,
+        &:hover {
+            color: $color-text-primary;
+            @include gradient-text();
+        }
+    }
+
+    .mobileCta {
+        margin-top: $spacing-4;
+        padding: $spacing-4;
+        background: $gradient-primary;
+        color: white;
+        font-family: $font-display;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        text-align: center;
+        text-decoration: none;
+        border-radius: $radius-xl;
+        box-shadow: $shadow-glow;
+    }
+}
